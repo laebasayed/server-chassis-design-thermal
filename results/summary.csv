@@ -1,0 +1,11 @@
+quantity,value,unit
+fan_model,DC0402812W2B,
+fan_free_flow,31.53,CFM
+fan_shutoff_pressure,747.2,Pa
+tdp,85.0,W
+required_flow,15.86,CFM
+selected_fans_in_parallel,4,
+operating_pressure,670.6,Pa
+transient_peak,68.54,C
+transient_final,37.25,C
+max_case_temperature,77.0,C

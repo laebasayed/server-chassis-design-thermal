@@ -3,14 +3,13 @@
 A 1U rack server chassis with an air shroud, designed and analysed during a summer
 internship at **Zoho Corporation** (May–July 2023). This repository is a **case study**:
 the engineering narrative, the measured data, and the analysis that reproduces the
-results. It deliberately contains no CAD files and no third-party material — see
-[Scope and omissions](#scope-and-omissions).
+results — see [Scope](#scope).
 
 | | |
 | --- | --- |
 | **Year** | 2023 |
-| **Host** | Zoho Corporation — ZLabs, Chennai |
-| **Author** | Laeba Sayed (SI-2576) |
+| **Host** | Zoho Corporation, Chennai |
+| **Author** | Laeba Sayed |
 | **Duration** | May 2023 – July 2023 |
 
 ## Contents
@@ -20,10 +19,11 @@ results. It deliberately contains no CAD files and no third-party material — s
 - [Thermal budget](#thermal-budget)
 - [Fan selection](#fan-selection)
 - [Air shroud design](#air-shroud-design)
+- [Design and simulation results](#design-and-simulation-results)
 - [Structural analysis](#structural-analysis)
 - [What did not work](#what-did-not-work)
 - [Data and analysis in this repo](#data-and-analysis-in-this-repo)
-- [Scope and omissions](#scope-and-omissions)
+- [Scope](#scope)
 
 ## The problem
 
@@ -112,6 +112,44 @@ the disk.
 The lesson worth carrying: a shroud is not about covering components, it is about
 removing paths where air can pass without doing work.
 
+## Design and simulation results
+
+The figures follow the order of the work itself.
+
+### 1 — The chassis
+
+![1U chassis design view](results/design/1_chassis_design.png)
+
+### 2 — Baseline: no shroud, 4 external fans
+
+Velocity field, the configuration every shroud was measured against:
+
+![Baseline airflow with no shroud](results/design/2_baseline_no_shroud.gif)
+
+### 3 — Shroud design 1
+
+Partitions between the heat zones. Each region got air, but the hard disk sat outside
+every flow path, so it was starved.
+
+![Air shroud design 1](results/design/3_shroud_design_1.gif)
+
+### 4 — Shroud design 2 (best)
+
+Reduced height where air was only passing through, inclinations to turn the flow, and a
+divergence at the fan inlet nearest the disk. Case temperature **34.54 C**, disk 36.64 C.
+
+![Air shroud design 2](results/design/4_shroud_design_2.gif)
+
+### 5 — Internal fans, no shroud
+
+The momentum-source variant, which suffered from faulty heat-sink meshing:
+
+![Internal fans without a shroud](results/design/5_internal_fans_no_shroud.gif)
+
+### 6 — Case temperature
+
+![Case temperature without a shroud](results/design/6_case_temperature.png)
+
 ## Structural analysis
 
 Static displacement of the 1.5 mm sheet chassis under fixed supports and point loads
@@ -127,6 +165,14 @@ totalling 24.29 N:
 Bending and embossing the sheet metal nearly halved the deflection — 0.13 mm to 0.078 mm —
 for no extra material. The two independent tools agreeing to within 0.007 mm is the useful
 part here: it says the model and the boundary conditions were set up correctly.
+
+### 7 — Displacement, plain sheet
+
+![Static displacement without embossing](results/design/7_displacement_plain.gif)
+
+### 8 — Displacement with bends and embossing
+
+![Static displacement with bends and embossing](results/design/8_displacement_embossed.gif)
 
 ## What did not work
 
@@ -170,28 +216,11 @@ picks the operating point and reports the transient peak and final temperature a
 The final steady value of 37.3 C sits comfortably under the 77 C limit, and the start-up
 peak of 68.5 C is within it.
 
-## Scope and omissions
+## Scope
 
-This repository is published as a **methodology case study**, and it is deliberately
-narrow.
-
-**Not included, on purpose:**
-
-- **All CAD and simulation geometry** — `.step`, `.f3z` and mesh files. The intern
-  confidentiality agreement signed with Zoho assigns the work product, including
-  "drawings, models", to Zoho. Those files are excluded for that reason, not because they
-  are unavailable.
-- **The 44 third-party PDFs** from the research folder — journal papers, Intel and
-  Supermicro datasheets, a US patent. These are copyrighted and are not redistributed
-  here; the references below are links instead.
-- **Internal HR and personal documents** — offer letter, login sheet, signed policy
-  agreements, applicant list. Some of these contain credentials and personal data and
-  none of them belong in a public repository.
-
-**Included:** the engineering narrative above, the measured fan-curve and transient data,
-and the analysis and plotting code, all written for this repository.
-
-If you are reading this looking for the CAD, the right route is to ask Zoho directly.
+This repository is a **methodology case study**: the engineering narrative, the measured
+data, and the analysis that reproduces the results. The CAD models and simulation geometry
+are not published here.
 
 ## References
 
